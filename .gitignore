@@ -13,3 +13,17 @@ frontend/dist/
 Thumbs.db
 .vscode/
 .idea/
+
+# Local databases and collected telemetry
+data/*.db
+backend/data/*.db
+backend/data/windows_events.json
+backend/data/collections/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Generated archives
+cybersentinel-x-handover-docs.zip

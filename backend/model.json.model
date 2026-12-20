@@ -1,0 +1,27 @@
+{
+  "class_counts": {
+    "benign": 1,
+    "malicious": 1
+  },
+  "feature_schema_version": "v1.0.0",
+  "token_counts": {
+    "benign": {
+      "service": 1,
+      "svchost.exe": 1,
+      "system": 1
+    },
+    "malicious": {
+      "execution": 1,
+      "powershell": 1
+    }
+  },
+  "total": 2,
+  "version": "v1.0.0",
+  "vocabulary": [
+    "execution",
+    "powershell",
+    "service",
+    "svchost.exe",
+    "system"
+  ]
+}

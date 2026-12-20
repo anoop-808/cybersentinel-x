@@ -1,5 +1,6 @@
 import math
 import re
+from typing import Optional
 from collections import Counter
 
 TRAINING = [
@@ -23,11 +24,13 @@ def tokenize(text: str) -> list[str]:
 class BaselineNBClassifier:
     """Tiny pure-Python multinomial Naive Bayes baseline. Replace with a real model later."""
 
-    def __init__(self) -> None:
+    def __init__(self, training_data: Optional[list[tuple[str, str]]] = None) -> None:
         self.vocab = set()
         self.class_counts = Counter()
         self.token_counts = {"benign": Counter(), "malicious": Counter()}
-        for label, text in TRAINING:
+        # Use provided training data, fall back to hardcoded TRAINING list
+        training = training_data if training_data is not None else TRAINING
+        for label, text in training:
             self.class_counts[label] += 1
             tokens = tokenize(text)
             self.vocab.update(tokens)

@@ -1,0 +1,30 @@
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System>
+    <Provider Name="Microsoft-Windows-PowerShell" Guid="{F4B66E62-6BC5-456A-B2D2-A5A0F01172F3}" />
+    <EventID>4104</EventID>
+    <Version>5</Version>
+    <Level>4</Level>
+    <Task>11</Task>
+    <Opcode>0</Opcode>
+    <Keywords>0x8020000000000000</Keywords>
+    <TimeCreated SystemTime="2026-12-19T10:04:00.000000000Z" />
+    <EventRecordID>12349</EventRecordID>
+    <Correlation />
+    <Execution ProcessID="4" ThreadID="100" />
+    <Channel>Microsoft-Windows-PowerShell/Operational</Channel>
+    <Computer>WIN-SERVER2019</Computer>
+    <Security UserID="S-1-5-18" />
+  </System>
+  <EventData>
+    <Data Name="ScriptBlockText">Write-Host 'hello'</Data>
+    <Data Name="Path">C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</Data>
+    <Data Name="ScriptBlockId">PS4104-xyz123</Data>
+    <Data Name="MessageNumber">1</Data>
+    <Data Name="MessageTotal">1</Data>
+    <Data Name="User">WIN-SERVER2019\Administrator</Data>
+    <Data Name="RunspaceId">61c8353e-b78b-418c-b6c8-6f445b45e0e9</Data>
+    <Data Name="Pid">4</Data>
+    <Data Name="Tid">100</Data>
+    <Data Name="EventName">Script Block Logging</Data>
+  </EventData>
+</Event>

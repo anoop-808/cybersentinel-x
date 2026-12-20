@@ -3,6 +3,7 @@ export type EventRecord = {
   event_id: string
   timestamp: string | null
   source: string
+  channel: string
   event_type: string
   computer: string
   user_name: string
@@ -27,9 +28,13 @@ export type Alert = {
   rule_hits: string[]
   explanation: string
   mitre_techniques: string[]
+  findings?: Finding[]
+  risk_explanation?: string
   status: string
   created_at: string | null
 }
+
+export type Finding = { origin?: string; rule_source?: string; rule_id?: string; name?: string; evidence?: string; matched_fields?: Record<string, string>; provenance?: Record<string, unknown>; mitre_techniques?: string[] }
 
 export type Incident = {
   id: number
@@ -40,11 +45,18 @@ export type Incident = {
   risk_score: number
   status: string
   created_at: string | null
+  risk_explanation?: string
   events?: EventRecord[]
   affected_computer?: string
   related_alerts?: Alert[]
   techniques?: MitreItem[]
   explanations?: string[]
+  users?: string[]
+  source_ips?: string[]
+  destination_ips?: string[]
+  start_timestamp?: string | null
+  end_timestamp?: string | null
+  timeline?: { event: EventRecord; alert: Alert | null; techniques: MitreItem[]; evidence_ref: { event_db_id: number; event_id: string; timestamp: string | null } }[]
 }
 
 export type Stats = {
@@ -84,4 +96,12 @@ export type DemoChain = {
   synthetic: boolean
   description: string
   events: DemoChainItem[]
+}
+
+export type WindowsCollectionInfo = { enabled: boolean; mode: 'native' | 'virtualbox' | 'disabled'; provider: string; source: string; requires_credentials: boolean; vm_name: string; username: string; elevated: boolean | null; unavailable_reason: string }
+export type WindowsCollectionStatus = {
+  job_id: string; stage: 'queued' | 'checking_vm' | 'collecting' | 'copying' | 'validating' | 'ingesting' | 'completed' | 'failed'
+  status: 'running' | 'completed' | 'failed'; started_at: string; completed_at?: string; error?: string; collected?: number
+  summary?: { accepted: number; rejected: number; duplicates: number; alerts_generated: number; incidents_created: number; status: string }
+  channel_counts?: Record<string, number>; warnings?: string[]; elevated?: boolean; diagnostics?: Record<string, unknown>
 }
